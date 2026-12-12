@@ -3,13 +3,13 @@
   <channel>
     <title>Hush</title>
     <item>
-      <title>Hush 0.2.2</title>
-      <pubDate>Sat, 12 Dec 2026 16:06:05 +0000</pubDate>
-      <sparkle:version>5</sparkle:version>
-      <sparkle:shortVersionString>0.2.2</sparkle:shortVersionString>
+      <title>Hush 0.2.3</title>
+      <pubDate>Sat, 12 Dec 2026 16:33:45 +0000</pubDate>
+      <sparkle:version>6</sparkle:version>
+      <sparkle:shortVersionString>0.2.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <description><![CDATA[<p>Signed and notarized by Apple, plus live Blur and Grain sliders directly in the menu bar control panel.</p>]]></description>
-      <enclosure url="https://github.com/musaAmir/hush-app/releases/download/v0.2.2/Hush-0.2.2.zip" sparkle:edSignature="kmGfNvLZj6VGktPg5MUd4OeD6jI8AKVCqIzwDpBNAgtrPDXY7PMS3nbm/rnI3YV2YPoNTHxsUfip77EAlcnUAw==" length="1767880" type="application/octet-stream"/>
+      <description><![CDATA[<p>Switched automatic updates to the public hush-app feed and added 14-day Pro trial with Settings › License.</p>]]></description>
+      <enclosure url="https://github.com/musaAmir/hush-app/releases/download/v0.2.3/Hush-0.2.3.zip" sparkle:edSignature="FbuW/I8az4Ko/vgzDxbn1LfjGdN/1fxv8GXPw97Y6GegqcAyshW0y+upOEKO8Y8o6XUqMRUfEiPX0tl3FyANCA==" length="1898024" type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
