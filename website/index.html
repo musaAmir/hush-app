@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Hush is a macOS menu bar app that softly dims or blurs every window except the one you’re working in. Free basic dimming forever, 14-day Pro trial, $7.99 once.">
+  <meta property="og:title" content="Hush — Dim and blur everything but your work.">
+  <meta property="og:description" content="A native Mac menu bar app that dims or blurs background windows with ambient tints, film grain, and cursor shake. 14-day Pro trial, basic dimming free forever.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://musaamir.github.io/hush-app/">
+  <meta property="og:image" content="https://musaamir.github.io/hush-app/assets/hush-bento.jpg">
+  <link rel="canonical" href="https://musaamir.github.io/hush-app/">
+  <link rel="icon" href="assets/app-icon-glass.png" type="image/png">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <title>Hush for Mac · Dim and blur everything but your work</title>
+  <script src="app.js?v=3" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="defs" aria-hidden="true">
+    <defs>
+      <symbol id="hush-mark" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M10 1.8a8.2 8.2 0 0 0 0 16.4z" fill="currentColor"/>
+      </symbol>
+      <symbol id="apple-mark" viewBox="0 0 17 20">
+        <path fill="currentColor" d="M13.68 10.6c-.02-2.12 1.73-3.15 1.81-3.2-.99-1.45-2.53-1.64-3.07-1.66-1.3-.13-2.55.77-3.22.77-.66 0-1.69-.75-2.78-.73-1.43.02-2.75.83-3.49 2.11-1.5 2.6-.38 6.45 1.07 8.56.71 1.03 1.56 2.18 2.67 2.14 1.07-.04 1.48-.69 2.78-.69 1.3 0 1.67.69 2.8.67 1.16-.02 1.89-1.05 2.6-2.08.82-1.2 1.16-2.36 1.18-2.42-.03-.01-2.32-.89-2.35-3.47zM11.54 4.18c.59-.72.99-1.72.88-2.72-.85.03-1.88.57-2.49 1.28-.54.63-1.02 1.64-.89 2.61.95.07 1.91-.48 2.5-1.17z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Fixed minimal navigation bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Hush home">
+        <svg class="brand-glyph" aria-hidden="true"><use href="#hush-mark"/></svg>
+        <span>Hush</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main">
+        <a href="#try">Try live</a>
+        <a href="#fine-tune">Fine-tune</a>
+        <a href="#bento">Overview</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#questions">Questions</a>
+        <a class="nav-release" href="https://github.com/musaAmir/hush-app/releases" target="_blank" rel="noopener noreferrer">
+          <span>Releases</span><span class="ver">0.2.2</span>
+        </a>
+      </nav>
+
+      <a class="btn btn-sm topbar-cta" href="https://github.com/musaAmir/hush-app/releases/latest">
+        <svg class="btn-icon" aria-hidden="true"><use href="#apple-mark"/></svg>
+        <span>Download for Mac</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Left-aligned two-tone editorial hero -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>macOS 14+ · 14-day Pro trial · Basic dimming free forever</span>
+      </div>
+
+      <h1 id="hero-title" class="claim">
+        <span class="claim-hi">Dim and blur everything but your work.</span>
+        <span class="claim-lo" aria-live="polite">
+          <span class="turn-line is-active">Quiet the clutter with one shake of the cursor.</span>
+          <span class="turn-line">Hold Shift to peek behind your window, then let go.</span>
+          <span class="turn-line">Native macOS Liquid Glass, right from your menu bar.</span>
+          <span class="turn-line">Zero accounts, zero screen recording, pay once forever.</span>
+        </span>
+      </h1>
+
+      <div class="hero-actions" id="hero-cta-sentinel">
+        <a class="btn btn-lg" href="https://github.com/musaAmir/hush-app/releases/latest">
+          <span class="btn-face btn-face-main">
+            <svg class="btn-icon" aria-hidden="true"><use href="#apple-mark"/></svg>
+            <span>Download for Mac</span>
+          </span>
+          <span class="btn-face btn-face-hover" aria-hidden="true">14-day Pro trial</span>
+        </a>
+        <a class="ghost-link" href="#pricing">
+          Buy Hush Pro · $7.99 once
+        </a>
+      </div>
+
+      <p class="hero-meta">
+        macOS 14 Sonoma or later · Apple silicon &amp; Intel · Signed &amp; notarized by Apple
+      </p>
+    </section>
+
+    <!-- Interactive Mac Desktop Demo -->
+    <section class="desk-section wrap" id="try" aria-label="Interactive demo of Hush on a Mac desktop">
+      <div class="desk-bar">
+        <div class="desk-prompt">
+          <span class="live-status" id="live-status">
+            <i class="status-led" aria-hidden="true"></i>
+            <span id="live-status-text">Blur on · Forest · 48%</span>
+          </span>
+          <span class="desk-hint" id="desk-hint">Shake your cursor over the screen, click a window, or hold <kbd>⇧</kbd> to peek</span>
+        </div>
+
+        <div class="quick-controls" role="group" aria-label="Quick Hush controls">
+          <div class="quick-seg" role="radiogroup" aria-label="Background effect">
+            <button type="button" class="q-seg" data-quick-effect="dim" aria-checked="false" role="radio">Dim</button>
+            <button type="button" class="q-seg is-on" data-quick-effect="blur" aria-checked="true" role="radio">Blur</button>
+          </div>
+
+          <button type="button" class="quick-pill" id="peek-btn" title="Hold to temporarily peek behind your window (or hold Shift)">
+            Hold to peek
+          </button>
+
+          <div class="quick-rail" id="quick-rail">
+            <button type="button" class="quick-toggle" id="quick-toggle" role="switch" aria-checked="true" aria-label="Toggle Hush">
+              <svg aria-hidden="true"><use href="#hush-mark"/></svg>
+            </button>
+            <label class="rail-slider-wrap">
+              <span class="sr-only">Effect strength</span>
+              <input id="quick-strength" type="range" min="5" max="85" value="48">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feathered edge-less desktop stage -->
+      <div class="screen-stage">
+        <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+
+        <div class="screen" id="screen">
+          <div class="desktop" id="desktop" data-state="on" data-effect="blur" data-tint="forest"
+               style="--dim:0.48; --blur-px:14px; --grain:0.18; --fade:0.5s; --tint-rgb:20,66,51;">
+            <img class="wallpaper" src="assets/wallpaper.jpg" alt="" width="2400" height="1500">
+
+            <!-- Wallpaper tint/blur layer -->
+            <div class="wall-veil" aria-hidden="true"></div>
+
+            <!-- macOS Menu Bar -->
+            <div class="menubar">
+              <span class="mb-left">
+                <svg class="mb-apple" aria-hidden="true"><use href="#apple-mark"/></svg>
+                <b class="front-app" id="front-app">Notes</b>
+                <span class="mb-menus" id="mb-menus"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Window</span><span>Help</span></span>
+              </span>
+              <span class="mb-right">
+                <button class="hush-item" id="menubar-hush-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Open Hush menu bar controls">
+                  <svg aria-hidden="true"><use href="#hush-mark"/></svg>
+                </button>
+                <svg class="mb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.6a9 9 0 0 1 12 0M9.4 16a4 4 0 0 1 5.2 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.5" fill="currentColor"/></svg>
+                <svg class="mb-icon battery" viewBox="0 0 30 14" aria-hidden="true"><rect x="1" y="1" width="25" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.2"/><rect x="3" y="3" width="18" height="8" rx="2" fill="currentColor"/><path d="M28 5v4" stroke="currentColor" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>Sat 18 Oct</span><span>9:41</span>
+              </span>
+              <span class="try-badge" id="try-badge" aria-hidden="true">Open Hush panel</span>
+            </div>
+
+            <!-- Live Hush Liquid Glass Control Panel (faithful to ControlPanel.swift) -->
+            <div class="hush-panel" id="hush-panel" role="dialog" aria-label="Hush controls" hidden>
+              <div class="hp-header">
+                <div class="hp-mark"><svg aria-hidden="true"><use href="#hush-mark"/></svg></div>
+                <div class="hp-title">
+                  <b>Hush</b>
+                  <span>Window focus</span>
+                </div>
+                <button type="button" class="hp-icon-btn" data-panel-action="settings" aria-label="Jump to Settings" title="Fine-tune settings">
+                  <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M10 12.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6zm6.2-2.8c0-.4 0-.7-.1-1l1.5-1.1-1.4-2.4-1.8.6a6 6 0 0 0-1.7-1l-.3-1.9H8.6l-.3 1.9a6 6 0 0 0-1.7 1l-1.8-.6-1.4 2.4 1.5 1.1a6.5 6.5 0 0 0 0 2l-1.5 1.1 1.4 2.4 1.8-.6a6 6 0 0 0 1.7 1l.3 1.9h2.8l.3-1.9a6 6 0 0 0 1.7-1l1.8.6 1.4-2.4-1.5-1.1c.1-.3.1-.6.1-1z"/></svg>
+                </button>
+              </div>
+
+              <div class="hp-status-card" id="hp-status-card">
+                <div class="hp-status-copy">
+                  <div class="hp-status-row">
+                    <i class="hp-dot" id="hp-dot"></i>
+                    <b id="hp-status-title">Blur on</b>
+                  </div>
+                  <span id="hp-status-sub">Your active window stays clear.</span>
+                </div>
+                <div class="hp-mini-illus" id="hp-mini-illus" aria-hidden="true">
+                  <span class="mi-bg1"></span>
+                  <span class="mi-bg2"></span>
+                  <span class="mi-veil"></span>
+                  <span class="mi-front"></span>
+                </div>
+                <button type="button" class="hp-switch" id="hp-switch" role="switch" aria-checked="true" aria-label="Toggle Hush"></button>
+              </div>
+
+              <div class="hp-card">
+                <div class="hp-row">
+                  <span>Background effect</span>
+                  <div class="hp-seg" role="radiogroup" aria-label="Background effect">
+                    <button type="button" data-panel-effect="dim" aria-checked="false" role="radio">Dim</button>
+                    <button type="button" data-panel-effect="blur" aria-checked="true" role="radio" class="is-on">Blur</button>
+                  </div>
+                </div>
+                <hr class="hp-div">
+                <label class="hp-slider">
+                  <span class="hp-sl-lbl">Darkness</span>
+                  <input type="range" id="hp-darkness" min="5" max="85" value="48">
+                  <output id="hp-darkness-out">48%</output>
+                </label>
+                <label class="hp-slider" id="hp-blur-row">
+                  <span class="hp-sl-lbl">Blur</span>
+                  <input type="range" id="hp-blur" min="0" max="100" value="68">
+                  <output id="hp-blur-out">68%</output>
+                </label>
+                <label class="hp-slider">
+                  <span class="hp-sl-lbl">Grain</span>
+                  <input type="range" id="hp-grain" min="0" max="100" value="18">
+                  <output id="hp-grain-out">18%</output>
+                </label>
+              </div>
+
+              <div class="hp-pause-wrap">
+                <button type="button" class="hp-glass-btn" id="hp-pause-toggle">
+                  <span>Pause Hush</span>
+                  <span class="hp-chev">⌄</span>
+                </button>
+                <div class="hp-pause-choices" id="hp-pause-choices" hidden>
+                  <button type="button" data-pause-min="5">5 min</button>
+                  <button type="button" data-pause-min="15">15 min</button>
+                  <button type="button" data-pause-min="60">1 hour</button>
+                </div>
+                <button type="button" class="hp-glass-btn hp-glass-prominent" id="hp-resume-btn" hidden>
+                  Resume Hush
+                </button>
+              </div>
+
+              <div class="hp-footer">
+                <span class="hp-shortcut">Toggle <kbd>⌃⌥D</kbd></span>
+                <div class="hp-more-wrap">
+                  <button type="button" class="hp-more-btn" id="hp-more-btn" aria-haspopup="menu" aria-expanded="false" aria-label="More actions">•••</button>
+                  <div class="hp-more-menu" id="hp-more-menu" role="menu" hidden>
+                    <button type="button" role="menuitem" id="hp-exclude-front">Exclude Notes</button>
+                    <hr>
+                    <button type="button" role="menuitem" data-panel-action="settings">Hush Settings…</button>
+                    <button type="button" role="menuitem" data-panel-action="close">Close Panel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiet gesture feedback toast -->
+            <div class="desk-toast" id="desk-toast" aria-live="polite"></div>
+
+            <!-- Global dimming/tint/grain backdrop sitting behind the active window -->
+            <div class="backdrop-layer" id="backdrop-layer" aria-hidden="true">
+              <div class="backdrop-blur"></div>
+              <div class="backdrop-tint"></div>
+              <div class="backdrop-grain"></div>
+            </div>
+
+            <!-- Window 1: Safari (Browser) -->
+            <button class="win win-safari" type="button" data-app="Safari" aria-label="Focus Safari browser window">
+              <span class="sf-chrome">
+                <span class="sf-top">
+                  <span class="lights"><i></i><i></i><i></i></span>
+                  <span class="sf-nav"><i>‹</i><i>›</i></span>
+                  <span class="sf-url"><i class="sf-lock">🔒</i><b>youtube.com</b><span>/watch?v=slow-rooms</span><i class="sf-reload">↻</i></span>
+                  <span class="sf-actions"><i>↑</i><i>+</i></span>
+                </span>
+                <span class="sf-tabs">
+                  <span class="sf-tab is-act"><i class="tab-dot td-red"></i>Rain over Oslo — Slow Rooms</span>
+                  <span class="sf-tab"><i class="tab-dot td-sage"></i>musaAmir/Hush · GitHub</span>
+                  <span class="sf-tab"><i class="tab-dot td-blue"></i>Apple HIG · Liquid Glass</span>
+                </span>
+              </span>
+              <span class="sf-body">
+                <span class="sf-main">
+                  <span class="sf-player">
+                    <img src="assets/facade.jpg" alt="" width="1200" height="800">
+                    <span class="sf-play-scrim"></span>
+                    <span class="sf-play-bar">
+                      <span class="sf-scrubber"><i style="width:52%"></i></span>
+                      <span class="sf-play-row"><span>▶ &nbsp; 12:47 / 24:03</span><span class="sf-hd">4K</span></span>
+                    </span>
+                  </span>
+                  <span class="sf-vid-meta">
+                    <b>Afternoon light on concrete — Oslo, 4K ambient</b>
+                    <span class="sf-chan">
+                      <i class="sf-av">SR</i>
+                      <span><b>Slow Rooms</b><em>412K subscribers</em></span>
+                      <span class="sf-sub">Subscribed</span>
+                      <span class="sf-like">▲ 48K</span>
+                    </span>
+                  </span>
+                </span>
+                <span class="sf-rail">
+                  <span class="sf-up-head">Up next</span>
+                  <span class="sf-rec"><span class="sf-th th-1"><em>21:36</em></span><span><b>Leaves unfolding slowly</b><em>Slow Rooms · 380K views</em></span></span>
+                  <span class="sf-rec"><span class="sf-th th-2"><em>18:40</em></span><span><b>30 days, phone in a drawer</b><em>Desk Diaries · 640K views</em></span></span>
+                  <span class="sf-rec"><span class="sf-th th-3"><em>3:00:00</em></span><span><b>Rain on glass · fjord cabin</b><em>Low Tide · 2.1M views</em></span></span>
+                  <span class="sf-rec"><span class="sf-th th-4"><em>9:14</em></span><span><b>Designing calm Mac tools</b><em>Craft Lab · 94K views</em></span></span>
+                </span>
+              </span>
+            </button>
+
+            <!-- Window 2: Spotify -->
+            <button class="win win-spotify" type="button" data-app="Spotify" aria-label="Focus Spotify window">
+              <span class="sp-top">
+                <span class="sp-side">
+                  <span class="lights"><i></i><i></i><i></i></span>
+                  <span class="sp-nav-item"><b>Home</b></span>
+                  <span class="sp-nav-item">Search</span>
+                  <span class="sp-lib-head">Your Library</span>
+                  <span class="sp-pl is-sel"><i class="sp-sq sq-1"></i><span><b>Deep Focus</b><em>Playlist · 42 songs</em></span></span>
+                  <span class="sp-pl"><i class="sp-sq sq-2"></i><span><b>Liked Songs</b><em>618 songs</em></span></span>
+                  <span class="sp-pl"><i class="sp-sq sq-3"></i><span><b>Nordic Ambient</b><em>Nils Frahm, Kiasmos</em></span></span>
+                  <span class="sp-pl"><i class="sp-sq sq-4"></i><span><b>Late Coding</b><em>Playlist · 29 songs</em></span></span>
+                </span>
+                <span class="sp-main">
+                  <span class="sp-hero">
+                    <img src="assets/wallpaper.jpg" alt="" width="128" height="128">
+                    <span class="sp-hero-copy">
+                      <em class="sp-tag">PLAYLIST</em>
+                      <b>Deep Focus · Late Night</b>
+                      <span>Hush Radio · 42 songs, 2 hr 38 min</span>
+                    </span>
+                    <span class="sp-play-fab">▶</span>
+                  </span>
+                  <span class="sp-tracks">
+                    <span class="sp-tr-head"><span>#</span><span>Title</span><span>Duration</span></span>
+                    <span class="sp-tr is-playing"><em class="sp-eq">❚❚</em><span><b>Rain on Glass</b><em>Field Recordings</em></span><span>4:31</span></span>
+                    <span class="sp-tr"><em>2</em><span><b>Says</b><em>Nils Frahm</em></span><span>8:18</span></span>
+                    <span class="sp-tr"><em>3</em><span><b>Blurred</b><em>Kiasmos</em></span><span>5:05</span></span>
+                    <span class="sp-tr"><em>4</em><span><b>Saman</b><em>Ólafur Arnalds</em></span><span>2:13</span></span>
+                  </span>
+                </span>
+              </span>
+              <span class="sp-bar">
+                <span class="sp-now">
+                  <img src="assets/wallpaper.jpg" alt="" width="36" height="36">
+                  <span><b>Rain on Glass</b><em>Field Recordings</em></span>
+                </span>
+                <span class="sp-ctrl">
+                  <span class="sp-btns"><i>⏮</i><i class="sp-pause">⏸</i><i>⏭</i></span>
+                  <span class="sp-prog"><span>2:14</span><span class="sp-rail"><i style="width:48%"></i></span><span>4:31</span></span>
+                </span>
+                <span class="sp-vol"><i>🔊</i><span class="sp-vrail"><i style="width:70%"></i></span></span>
+              </span>
+            </button>
+
+            <!-- Window 3: Finder (File Explorer) -->
+            <button class="win win-finder" type="button" data-app="Finder" aria-label="Focus Finder window">
+              <span class="fn-side">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <span class="fn-group">Favourites</span>
+                <span class="fn-item"><i class="fn-ic ic-blue">◎</i>Recents</span>
+                <span class="fn-item"><i class="fn-ic ic-blue">▣</i>Applications</span>
+                <span class="fn-item"><i class="fn-ic ic-blue">▤</i>Desktop</span>
+                <span class="fn-item is-sel"><i class="fn-ic ic-blue">▤</i>Projects</span>
+                <span class="fn-item"><i class="fn-ic ic-blue">↓</i>Downloads</span>
+                <span class="fn-group">Locations</span>
+                <span class="fn-item"><i class="fn-ic ic-gray">☁</i>iCloud Drive</span>
+                <span class="fn-item"><i class="fn-ic ic-gray">⌸</i>Macintosh HD</span>
+                <span class="fn-group">Tags</span>
+                <span class="fn-item"><i class="fn-tag tg-green"></i>Release</span>
+                <span class="fn-item"><i class="fn-tag tg-amber"></i>Design</span>
+              </span>
+              <span class="fn-main">
+                <span class="fn-bar">
+                  <span class="fn-nav"><i>‹</i><i>›</i><b>Hush</b></span>
+                  <span class="fn-tools"><span class="fn-views"><i>⊞</i><i class="is-on">☰</i><i>◫</i></span><span class="fn-search">⌕ Search</span></span>
+                </span>
+                <span class="fn-table">
+                  <span class="fn-row fn-head"><span>Name</span><span>Date Modified</span><span>Size</span><span>Kind</span></span>
+                  <span class="fn-row is-sel"><span><i class="fi fi-zip"></i><b>Hush-0.2.1.zip</b></span><span>Today, 14:22</span><span>4.8 MB</span><span>ZIP archive</span></span>
+                  <span class="fn-row"><span><i class="fi fi-dir"></i><b>Sources</b></span><span>Today, 13:50</span><span>—</span><span>Folder</span></span>
+                  <span class="fn-row"><span><i class="fi fi-app"></i><b>Hush.app</b></span><span>Dec 4, 02:49</span><span>11.2 MB</span><span>Application</span></span>
+                  <span class="fn-row"><span><i class="fi fi-img"></i><b>hush-bento.png</b></span><span>Yesterday, 18:10</span><span>5.3 MB</span><span>PNG image</span></span>
+                  <span class="fn-row"><span><i class="fi fi-doc"></i><b>Release Notes.md</b></span><span>Yesterday, 16:40</span><span>12 KB</span><span>Markdown</span></span>
+                  <span class="fn-row"><span><i class="fi fi-xml"></i><b>appcast.xml</b></span><span>Dec 1, 12:49</span><span>2 KB</span><span>XML</span></span>
+                </span>
+                <span class="fn-foot"><span>6 items, 248.4 GB available</span><span>Macintosh HD › Projects › Hush</span></span>
+              </span>
+            </button>
+
+            <!-- Window 4: Zoom (Video Meeting) -->
+            <button class="win win-zoom" type="button" data-app="Zoom" aria-label="Focus Zoom meeting window">
+              <span class="zm-bar">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <span class="zm-title"><i class="zm-shield">✓</i><b>Design Review · Hush 0.2</b></span>
+                <span class="zm-time">24:18</span>
+              </span>
+              <span class="zm-grid">
+                <span class="zm-tile zm-t1">
+                  <span class="zm-av av-1">AM</span>
+                  <span class="zm-name"><i class="zm-mute">🔇</i>You (Amir)</span>
+                </span>
+                <span class="zm-tile zm-t2 is-speaking">
+                  <span class="zm-av av-2">NL</span>
+                  <span class="zm-name">Nora Lindqvist</span>
+                </span>
+                <span class="zm-tile zm-t3">
+                  <span class="zm-av av-3">SP</span>
+                  <span class="zm-name"><i class="zm-mute">🔇</i>Samir Patel</span>
+                </span>
+                <span class="zm-tile zm-t4">
+                  <span class="zm-av av-4">FA</span>
+                  <span class="zm-name">Felix Adeyemi</span>
+                </span>
+              </span>
+              <span class="zm-dock">
+                <span class="zm-acts">
+                  <span><i>🎤</i><em>Unmute</em></span>
+                  <span><i>📹</i><em>Stop Video</em></span>
+                  <span><i>👥</i><em>People 4</em></span>
+                  <span><i>💬</i><em>Chat</em></span>
+                  <span class="zm-share"><i>⬆</i><em>Share</em></span>
+                </span>
+                <span class="zm-leave">Leave</span>
+              </span>
+            </button>
+
+            <!-- Window 5: Messages -->
+            <button class="win win-chat" type="button" data-app="Messages" aria-label="Focus Messages window">
+              <span class="msg-side">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <span class="msg-th is-sel"><i class="msg-av ma-1">S</i><span><b>Sam</b><em>9:41</em><small>No rush, ping me…</small></span></span>
+                <span class="msg-th"><i class="msg-av ma-2">N</i><span><b>Nora</b><em>9:12</em><small>Loved the Forest tint</small></span></span>
+                <span class="msg-th"><i class="msg-av ma-3">D</i><span><b>Design</b><em>Tue</em><small>3 files attached</small></span></span>
+              </span>
+              <span class="msg-main">
+                <span class="chat-bar"><span>To: <b>Sam</b></span><em>iMessage</em></span>
+                <span class="bubbles">
+                  <span class="bubble them">Still on for coffee at 4?</span>
+                  <span class="bubble me">Yes! Wrapping up the 0.2.1 site first</span>
+                  <span class="bubble-card"><i>PDF</i><span><b>Hush-0.2.1-notes.pdf</b><em>1.4 MB</em></span></span>
+                  <span class="bubble them">Looks super clean. Text me when you surface</span>
+                  <span class="msg-deliv">Delivered · 9:41</span>
+                </span>
+                <span class="msg-input"><span>iMessage</span><i>↑</i></span>
+              </span>
+            </button>
+
+            <!-- Window 6: Notes (Default focused) -->
+            <button class="win win-notes is-focused" type="button" data-app="Notes" aria-label="Focus Notes window">
+              <span class="sidebar">
+                <span class="lights"><i></i><i></i><i></i></span>
+                <span class="nt-search">⌕ Search notes</span>
+                <span class="nt-sec">Pinned</span>
+                <span class="note-item is-sel"><b>Chapter three</b><span>09:41 · The house went quiet…</span></span>
+                <span class="nt-sec">October</span>
+                <span class="note-item"><b>Hush 0.2.1 checklist</b><span>Yesterday · Blur, grain &amp; tints</span></span>
+                <span class="note-item"><b>Launch film script</b><span>Mon · 25 seconds, no voiceover</span></span>
+                <span class="note-item"><b>Reading list</b><span>Oct 12 · Calm technology</span></span>
+              </span>
+              <span class="note-wrap">
+                <span class="nt-toolbar">
+                  <span class="nt-tb-l"><i>Aa</i><i>☑</i><i>⊞</i></span>
+                  <span class="nt-tb-r"><i>↑</i><i>⋯</i></span>
+                </span>
+                <span class="note-page">
+                  <span class="note-date">18 October 2026 at 09:41</span>
+                  <b class="note-title">Chapter three</b>
+                  <span>The house went quiet after nine. Only the desk lamp stayed on, a small circle of light on the page, and everything past its edge could wait until morning.</span>
+                  <span>She wrote until the street outside stopped sounding like a street. <em class="calm-line" id="calm-line">Just space to think.</em></span>
+                  <span class="nt-checks">
+                    <span class="nt-chk is-done"><i>✓</i><span>Trim opening paragraph by two lines</span></span>
+                    <span class="nt-chk is-done"><i>✓</i><span>Send draft to Nora before Thursday</span></span>
+                    <span class="nt-chk"><i></i><span>Export final chapter PDF</span></span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle shortcut footer under desktop -->
+      <div class="desk-foot reveal">
+        <span>Click any window to bring it into focus.</span>
+        <span>Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>D</kbd> to toggle · Hold <kbd>⇧</kbd> to peek</span>
+      </div>
+    </section>
+
+    <!-- Monocle-inspired Sticky Split Settings Showcase (LIVE synced!) -->
+    <section class="tune wrap" id="fine-tune" aria-labelledby="tune-title">
+      <div class="tune-grid">
+        <div class="tune-sticky">
+          <div class="tune-copy">
+            <h2 id="tune-title" class="tune-heading">Focus, fine-tuned.</h2>
+            <p class="tune-sub">Dim or blur, ambient tints, film grain, cursor shake, shortcuts, and app exceptions.</p>
+          </div>
+
+          <!-- Large live desktop preview synced with the controls on the right -->
+          <div class="mini-stage" id="mini-stage" aria-label="Live preview of your chosen Hush settings">
+            <div class="mini-desk" id="mini-desk" data-effect="blur" data-state="on">
+              <img class="mini-wall" src="assets/wallpaper.jpg" alt="" width="1200" height="750">
+              <div class="mini-menubar" aria-hidden="true">
+                <span><b>Notes</b> · File · Edit · View</span>
+                <span>◐ &nbsp; 9:41</span>
+              </div>
+              <div class="mini-bg-wins" aria-hidden="true">
+                <!-- Mini Safari -->
+                <span class="mw mw-safari">
+                  <span class="mw-bar"><i></i><i></i><i></i><em>youtube.com</em></span>
+                  <span class="mw-sbody">
+                    <span class="mw-vid"><img src="assets/facade.jpg" alt=""></span>
+                    <span class="mw-srail"><i></i><i></i><i></i></span>
+                  </span>
+                </span>
+                <!-- Mini Spotify -->
+                <span class="mw mw-spotify">
+                  <span class="mw-sp-top"><img src="assets/wallpaper.jpg" alt=""><span><b>Deep Focus</b><em>42 songs</em></span><i class="mw-play"></i></span>
+                  <span class="mw-sp-rows"><i class="is-g"></i><i></i><i></i></span>
+                </span>
+                <!-- Mini Finder -->
+                <span class="mw mw-finder">
+                  <span class="mw-fside"><i></i><i></i><i></i></span>
+                  <span class="mw-flist"><b>Hush</b><i></i><i></i><i></i></span>
+                </span>
+                <!-- Mini Zoom -->
+                <span class="mw mw-zoom">
+                  <span class="mw-zgrid"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i></span>
+                  <span class="mw-zbar"><i></i><i></i><em class="zl"></em></span>
+                </span>
+              </div>
+              <div class="mini-backdrop">
+                <div class="mini-blur"></div>
+                <div class="mini-tint"></div>
+                <div class="mini-grain"></div>
+              </div>
+              <!-- Crisp focused Notes window -->
+              <div class="mini-active">
+                <span class="ma-side">
+                  <span class="mlights"><i></i><i></i><i></i></span>
+                  <span class="ma-item is-sel"><b>Chapter three</b><em>09:41</em></span>
+                  <span class="ma-item"><b>Hush 0.2.1</b><em>Yesterday</em></span>
+                  <span class="ma-item"><b>Reading list</b><em>Oct 12</em></span>
+                </span>
+                <span class="ma-page">
+                  <span class="ma-date">18 October 2026 at 09:41</span>
+                  <b>Chapter three</b>
+                  <span class="ma-copy">The house went quiet after nine. Only the desk lamp stayed on, a small circle of light on the page.</span>
+                  <span class="ma-pill">Just space to think.</span>
+                </span>
+              </div>
+            </div>
+            <div class="mini-meta">
+              <span id="mini-summary">Blur · 68% blur · Forest · 48% darkness</span>
+              <a href="#try">See on full desktop ↑</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tune-cards-wrap">
+          <div class="cp-fade cp-fade-t" aria-hidden="true"></div>
+          <div class="tune-stack">
+            <!-- Card 1: Effect cards (Dim vs Blur) -->
+            <div class="cp-card reveal">
+              <div class="cp-head">
+                <b>Background effect</b>
+                <span>Compare Dim and Blur live</span>
+              </div>
+              <div class="effect-grid" role="radiogroup" aria-label="Choose Dim or Blur">
+                <button type="button" class="effect-card" data-sync-effect="dim" role="radio" aria-checked="false">
+                  <span class="ec-thumb ec-dim" aria-hidden="true">
+                    <span class="ec-b1"></span><span class="ec-b2"></span><span class="ec-f"></span>
+                  </span>
+                  <span class="ec-foot">
+                    <span><b>Dim</b><em>Darkens clutter</em></span>
+                    <i class="ec-check"></i>
+                  </span>
+                </button>
+                <button type="button" class="effect-card is-on" data-sync-effect="blur" role="radio" aria-checked="true">
+                  <span class="ec-thumb ec-blur" aria-hidden="true">
+                    <span class="ec-b1"></span><span class="ec-b2"></span><span class="ec-f"></span>
+                  </span>
+                  <span class="ec-foot">
+                    <span><b>Blur</b><em>Softens edges</em></span>
+                    <i class="ec-check"></i>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: Sliders & Four Tints -->
+            <div class="cp-card reveal">
+              <div class="cp-head">
+                <b>Appearance &amp; tint</b>
+                <span>Every slider updates the desktop live</span>
+              </div>
+
+              <div class="cp-sliders">
+                <label class="cp-slider">
+                  <span>Darkness</span>
+                  <input type="range" id="sync-darkness" min="5" max="85" value="48">
+                  <output id="sync-darkness-out">48%</output>
+                </label>
+                <label class="cp-slider" id="sync-blur-row">
+                  <span>Blur</span>
+                  <input type="range" id="sync-blur" min="0" max="100" value="68">
+                  <output id="sync-blur-out">68%</output>
+                </label>
+                <label class="cp-slider">
+                  <span>Film grain</span>
+                  <input type="range" id="sync-grain" min="0" max="100" value="18">
+                  <output id="sync-grain-out">18%</output>
+                </label>
+              </div>
+
+              <div class="tint-row" role="radiogroup" aria-label="Backdrop tint">
+                <button type="button" class="tint-chip" data-tint="neutral" role="radio" aria-checked="false">
+                  <i class="swatch sw-neutral"></i><span>Neutral</span>
+                </button>
+                <button type="button" class="tint-chip is-on" data-tint="forest" role="radio" aria-checked="true">
+                  <i class="swatch sw-forest"></i><span>Forest</span>
+                </button>
+                <button type="button" class="tint-chip" data-tint="indigo" role="radio" aria-checked="false">
+                  <i class="swatch sw-indigo"></i><span>Indigo</span>
+                </button>
+                <button type="button" class="tint-chip" data-tint="amber" role="radio" aria-checked="false">
+                  <i class="swatch sw-amber"></i><span>Amber</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Cursor Gestures -->
+            <div class="cp-card reveal">
+              <div class="cp-head">
+                <b>Cursor gestures</b>
+                <span>Try shaking your cursor over the demo</span>
+              </div>
+              <div class="cp-toggle-list">
+                <div class="cp-toggle-row">
+                  <div><b>Shake to toggle</b><span>Flick cursor left and right</span></div>
+                  <button type="button" class="ios-switch" id="toggle-shake" role="switch" aria-checked="true" aria-label="Shake to toggle"></button>
+                </div>
+                <div class="cp-toggle-row">
+                  <div><b>Hold Shift to peek</b><span>Clears background until released</span></div>
+                  <button type="button" class="ios-switch" id="toggle-peek" role="switch" aria-checked="true" aria-label="Hold Shift to peek"></button>
+                </div>
+              </div>
+              <div class="cp-pill-row" role="radiogroup" aria-label="Shake sensitivity">
+                <span class="cp-pill-label">Sensitivity</span>
+                <div class="cp-pills">
+                  <button type="button" data-sens="low" role="radio" aria-checked="false">Low</button>
+                  <button type="button" data-sens="medium" role="radio" aria-checked="true" class="is-on">Medium</button>
+                  <button type="button" data-sens="high" role="radio" aria-checked="false">High</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: App Exceptions (live!) -->
+            <div class="cp-card reveal">
+              <div class="cp-head">
+                <b>App exceptions</b>
+                <span>Click an app to pause Hush when it’s focused</span>
+              </div>
+              <div class="exc-grid" id="exc-grid">
+                <button type="button" class="exc-chip" data-exc-app="Safari" aria-pressed="false"><span>Safari</span><em>Active</em></button>
+                <button type="button" class="exc-chip" data-exc-app="Spotify" aria-pressed="false"><span>Spotify</span><em>Active</em></button>
+                <button type="button" class="exc-chip" data-exc-app="Finder" aria-pressed="false"><span>Finder</span><em>Active</em></button>
+                <button type="button" class="exc-chip" data-exc-app="Zoom" aria-pressed="false"><span>Zoom</span><em>Active</em></button>
+                <button type="button" class="exc-chip" data-exc-app="Messages" aria-pressed="false"><span>Messages</span><em>Active</em></button>
+                <button type="button" class="exc-chip" data-exc-app="Notes" aria-pressed="false"><span>Notes</span><em>Active</em></button>
+              </div>
+            </div>
+
+            <!-- Card 5: Shortcuts & Fades -->
+            <div class="cp-card reveal">
+              <div class="cp-head">
+                <b>Shortcuts &amp; fades</b>
+                <span>Respects Reduce Motion and Reduce Transparency</span>
+              </div>
+              <div class="shortcut-rows">
+                <div><span>Toggle Hush</span><kbd>⌃⌥D</kbd></div>
+                <div><span>Switch Dim / Blur</span><kbd>Custom</kbd></div>
+                <div><span>Exclude frontmost app</span><kbd>Custom</kbd></div>
+              </div>
+              <label class="cp-slider cp-slider-fade">
+                <span>Fade duration</span>
+                <input type="range" id="sync-fade" min="0.05" max="2.0" step="0.05" value="0.50">
+                <output id="sync-fade-out">0.50s</output>
+              </label>
+            </div>
+          </div>
+          <div class="cp-fade cp-fade-b" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BentoKit Release Showcase -->
+    <section class="bento-section wrap" id="bento" aria-labelledby="bento-title">
+      <div class="section-head reveal">
+        <h2 id="bento-title" class="say">
+          <span class="say-hi">Everything in Hush.</span>
+          <span class="say-lo">Small app. Crafted for macOS.</span>
+        </h2>
+        <button type="button" class="ghost-btn" id="open-bento-lightbox">Inspect full size ↗</button>
+      </div>
+
+      <figure class="bento-frame reveal" id="bento-trigger" role="button" tabindex="0" aria-label="Expand Hush feature bento">
+        <img src="assets/hush-bento.jpg" alt="Hush 0.2 feature overview bento showing menu bar controls, MacBook Pro dimming and blur, app exceptions, film grain, privacy, cursor shake, pause timer, keyboard shortcut, four ambient tints, and multi-display support" width="1600" height="900" loading="lazy">
+      </figure>
+
+      <div class="principles">
+        <div class="principle reveal">
+          <b>Native &amp; weightless</b>
+          <p>Written in Swift for Apple silicon and Intel with macOS 26 Liquid Glass controls. Lives quietly in the menu bar, never the Dock.</p>
+        </div>
+        <div class="principle reveal">
+          <b>Private by design</b>
+          <p>Zero screen recording, zero analytics, zero accounts. Hush only observes which window is frontmost so it can place the backdrop behind it.</p>
+        </div>
+        <div class="principle reveal">
+          <b>Pay once, no subscription</b>
+          <p>Try every Pro feature free for 14 days. Keep basic dimming free forever, or unlock Pro once for $7.99 on up to 3 Macs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 25-second Launch Film -->
+    <section class="film-section wrap" id="film" aria-labelledby="film-title">
+      <h2 id="film-title" class="say reveal">
+        <span class="say-hi">See it in 25 seconds.</span>
+        <span class="say-lo">From crowded desktop to quiet focus.</span>
+      </h2>
+      <figure class="film-frame reveal">
+        <video controls playsinline preload="none" poster="assets/hush-launch-poster.jpg" width="1920" height="1080" aria-label="Hush launch film">
+          <source src="assets/hush-launch.mp4" type="video/mp4">
+          <a href="assets/hush-launch.mp4">Watch the Hush launch film</a>
+        </video>
+      </figure>
+    </section>
+
+    <!-- Pricing: Free Basic vs Hush Pro -->
+    <section class="pricing-section wrap" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" class="say reveal">
+        <span class="say-hi">Simple pricing.</span>
+        <span class="say-lo">Try everything free for 14 days. No subscription.</span>
+      </h2>
+
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-top">
+            <span class="price-tier">Basic</span>
+            <div class="price-amt"><b>Free</b><span>forever</span></div>
+            <p class="price-desc">Clean window dimming with zero trial pressure or account required.</p>
+          </div>
+          <ul class="price-list">
+            <li>Classic background dimming</li>
+            <li>Darkness slider (5% to 85%)</li>
+            <li>Liquid Glass menu bar controls</li>
+            <li>Global toggle shortcut (<kbd>⌃⌥D</kbd>) &amp; Pause timer</li>
+            <li>Smooth fades &amp; automatic updates</li>
+          </ul>
+          <a class="btn btn-outline" href="https://github.com/musaAmir/hush-app/releases/latest">Download Free</a>
+        </div>
+
+        <div class="price-card price-card-pro reveal">
+          <div class="price-top">
+            <div class="price-tier-row">
+              <span class="price-tier">Hush Pro</span>
+              <span class="price-pill">14-day free trial included</span>
+            </div>
+            <div class="price-amt"><b>$7.99</b><span>one-time · up to 3 Macs</span></div>
+            <p class="price-desc">Every focus effect and gesture, unlocked permanently with a license key.</p>
+          </div>
+          <ul class="price-list">
+            <li>Everything in Basic</li>
+            <li>Background Blur &amp; live blur strength</li>
+            <li>4 ambient tints (Neutral, Forest, Indigo, Amber)</li>
+            <li>Soft film grain texture</li>
+            <li>Cursor shake to toggle &amp; Hold Shift to peek</li>
+            <li>App exceptions &amp; multi-display scope</li>
+          </ul>
+          <a class="btn btn-pro lemonsqueezy-button" data-checkout-link href="#pricing">Buy Hush Pro · $7.99</a>
+          <p class="checkout-note" id="checkout-note" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questions FAQ Accordion (Monocle-style hairline stack) -->
+    <section class="faq-section wrap" id="questions" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="say reveal">
+        <span class="say-hi">Questions</span>
+      </h2>
+
+      <div class="faq-list">
+        <details class="reveal" open>
+          <summary><span>How does the 14-day trial and pricing work?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+          <p>Download Hush free — no credit card or account required. For the first 14 days, every Pro feature is unlocked automatically. After 14 days, basic dimming keeps working free forever, or you can unlock Hush Pro permanently for <b>$7.99 one-time</b> (valid on up to 3 Macs).</p>
+        </details>
+        <details class="reveal">
+          <summary><span>How is Hush different from going fullscreen?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+          <p>Fullscreen hides your desktop, menu bar, and every other window into another Space. Hush keeps your layout intact so you can still glance at or click any window, while softening everything behind the one you’re using.</p>
+        </details>
+        <details class="reveal">
+          <summary><span>Can I choose between Dim and Blur?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+          <p>Yes. Switch between Dim and Blur right from the menu bar panel or Settings, then fine-tune darkness, blur strength, film grain, and four ambient tints (Neutral, Forest, Indigo, and Amber). If macOS Reduce Transparency is enabled, Hush automatically falls back to clean dimming.</p>
+        </details>
+        <details class="reveal">
+          <summary><span>How do cursor shake and Shift-peek work?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+          <p>Opt into cursor gestures in Settings, then flick your cursor left and right to toggle Hush instantly. Hold Shift while shaking to temporarily peek behind your active window until you release Shift.</p>
+        </details>
+        <details class="reveal">
+          <summary><span>Why does Hush need Accessibility access?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+          <p>Only to know which window is currently frontmost so the dimming or blur sits directly underneath it. Hush never records or reads your screen, has no analytics, and works offline after activation.</p>
+        </details>
+        <details class="reveal">
+          <summary><span>How do I install and activate Hush Pro?</span><i class="faq-plus" aria-hidden="true"></i></summary>
+          <p>Download the ZIP, move <b>Hush.app</b> to Applications, and open it — Hush is signed and notarized by Apple, so it opens cleanly with no Gatekeeper workaround. To unlock Pro, paste your license key under <b>Hush Settings › License</b>. You can deactivate a Mac anytime to move your license.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Finale Download CTA -->
+    <section class="download-section wrap" id="download" aria-labelledby="download-title">
+      <img class="download-icon reveal" src="assets/app-icon-glass.png" alt="Hush app icon" width="96" height="96" loading="lazy">
+      <h2 id="download-title" class="say reveal">
+        <span class="say-hi">Give your work the spotlight.</span>
+        <span class="say-lo">14-day Pro trial. Basic dimming free forever.</span>
+      </h2>
+      <div class="hero-actions reveal">
+        <a class="btn btn-lg" href="https://github.com/musaAmir/hush-app/releases/latest">
+          <span class="btn-face btn-face-main">
+            <svg class="btn-icon" aria-hidden="true"><use href="#apple-mark"/></svg>
+            <span>Download for Mac</span>
+          </span>
+          <span class="btn-face btn-face-hover" aria-hidden="true">14-day Pro trial</span>
+        </a>
+        <a class="ghost-link" data-checkout-link href="#pricing">
+          Buy Hush Pro · $7.99
+        </a>
+      </div>
+      <p class="hero-meta reveal">macOS 14 Sonoma or later · Apple silicon &amp; Intel · Signed &amp; notarized by Apple</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <div class="footer-left">
+      <svg class="footer-glyph" aria-hidden="true"><use href="#hush-mark"/></svg>
+      <span>Hush · A quieter Mac.</span>
+    </div>
+    <div class="footer-links">
+      <a href="#pricing">Pricing</a>
+      <a href="https://github.com/musaAmir/hush-app/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <a href="https://github.com/musaAmir/hush-app/issues" target="_blank" rel="noopener noreferrer">Support</a>
+    </div>
+    <div class="footer-credits">Photos by Alexey Topolyanskiy and Roman Kraft on Unsplash</div>
+  </footer>
+
+  <!-- Full-resolution Bento lightbox -->
+  <div class="lightbox" id="bento-lightbox" role="dialog" aria-modal="true" aria-label="Full-size Hush Bento" hidden>
+    <button type="button" class="lightbox-close" id="close-bento-lightbox" aria-label="Close">×</button>
+    <img src="assets/hush-bento.jpg" alt="Full-size Hush feature overview bento" width="1600" height="900">
+  </div>
+</body>
+</html>

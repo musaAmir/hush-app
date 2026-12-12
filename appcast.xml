@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Hush</title>
+    <item>
+      <title>Hush 0.2.2</title>
+      <pubDate>Sat, 12 Dec 2026 16:06:05 +0000</pubDate>
+      <sparkle:version>5</sparkle:version>
+      <sparkle:shortVersionString>0.2.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<p>Signed and notarized by Apple, plus live Blur and Grain sliders directly in the menu bar control panel.</p>]]></description>
+      <enclosure url="https://github.com/musaAmir/hush-app/releases/download/v0.2.2/Hush-0.2.2.zip" sparkle:edSignature="kmGfNvLZj6VGktPg5MUd4OeD6jI8AKVCqIzwDpBNAgtrPDXY7PMS3nbm/rnI3YV2YPoNTHxsUfip77EAlcnUAw==" length="1767880" type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>
